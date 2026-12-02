@@ -72,7 +72,7 @@ export function raiseTierCeiling(master, plan) {
  *
  * The ceiling is the highest plan they are already being billed for: they demonstrably signed
  * something that authorised it. It starts from the lowest plan, `website`, so an account
- * holding only website sites is not credited with Starter + AI terms it never signed. Returns null for an account with no sites, which has nothing
+ * holding only website sites is not credited with Pro terms it never signed. Returns null for an account with no sites, which has nothing
  * to infer from and genuinely needs a first signature.
  */
 export function legacyMasterFrom(sites) {

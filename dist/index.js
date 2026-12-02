@@ -105,7 +105,7 @@ export * from "./operator-order.js";
 export * from "./call-gate.js";
 // v1.45.0 — the website-only plan (decided 2026-11-24). `website` is a fourth plan id, shown as
 //           "Starter", with no number, agent, call log, CRM or minutes. `starter` keeps its id
-//           and its receptionist and is now shown as "Starter + AI Receptionist" ("Starter + AI"
+//           and its receptionist and is now shown as "Pro" ("Pro"
 //           on tight chips). plans.ts holds the one copy of `PLAN_IDS`, `PLAN_LABELS`,
 //           `PLAN_RANK` (website 0 < starter 1 < growth 2 < enterprise 3, replacing agreement's
 //           `TIER_RANK`) and `planHasReceptionist`; never display a plan id.
@@ -123,7 +123,7 @@ export * from "./plans.js";
 //           copies them to `PortalSite.callHistory` ({ airtableBaseId, retellAgentId, endedAt }),
 //           which `upsertSite` never clears (a null is ignored) and `buildPortalSiteEntries` never
 //           emits. New `PortalFeature` "pastCalls": ready only for a web-only site with history.
-// v1.47.0 — the Customers board moves down to Starter + AI Receptionist (Xander, 2026-11-25).
+// v1.47.0 — the Customers board moves down to Pro (Xander, 2026-11-25).
 //           `crm` (customers, notes, jobs, job values, tags, follow-up reminders) is now every
 //           plan with a receptionist: `starter`, `growth` or `enterprise`, and not `isWebOnly`, so
 //           the legacy `starter` + `declined` shape stays `not-on-plan` like `website`. New

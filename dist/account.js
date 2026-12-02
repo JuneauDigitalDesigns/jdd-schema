@@ -414,7 +414,7 @@ export function siteFeature(site, feature) {
     if (feature === "calls" && isWebOnly(site))
         return { state: "not-on-plan" };
     // The tier split (v1.47.0) has two steps. The Customers board comes with the receptionist,
-    // so Starter + AI has it and web-only does not. The calendar and customer messaging are
+    // so Pro has it and web-only does not. The calendar and customer messaging are
     // Growth and Enterprise only. The board is deliberately NOT gated on `airtableBaseId`: it
     // holds web-form leads too, so a live site whose call base isn't wired yet would otherwise
     // hide a board the client can already use.

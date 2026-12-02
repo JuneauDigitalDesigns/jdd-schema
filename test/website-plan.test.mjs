@@ -1,7 +1,7 @@
 // v1.45.0 — the website-only plan (`website`, shown as "Starter") becomes a real plan id.
 //
 // Decided 2026-11-24: a $97 website-only plan is the new "Starter", and today's `starter` id
-// keeps meaning "with the receptionist", now shown as "Starter + AI Receptionist". Every case
+// keeps meaning "with the receptionist", now shown as "Pro". Every case
 // below pins one rule of that decision, and most pin a trap where the old code would quietly
 // treat `website` as a receptionist plan: callbacks on, minutes metered, a number bought.
 import { test } from "node:test";
@@ -72,8 +72,8 @@ test("PLAN_LABELS names every plan, and the ids are never the labels for the two
   }
   assert.equal(PLAN_LABELS.website.name, "Starter");
   assert.equal(PLAN_LABELS.website.short, "Starter");
-  assert.equal(PLAN_LABELS.starter.name, "Starter + AI Receptionist");
-  assert.equal(PLAN_LABELS.starter.short, "Starter + AI");
+  assert.equal(PLAN_LABELS.starter.name, "Pro");
+  assert.equal(PLAN_LABELS.starter.short, "Pro");
   assert.equal(PLAN_LABELS.growth.name, "Growth");
   assert.equal(PLAN_LABELS.enterprise.name, "Enterprise");
 });
