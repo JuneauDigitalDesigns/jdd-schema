@@ -49,7 +49,7 @@ export interface MasterAgreementRef {
    * contemplated it.
    *
    * `website` (v1.45.0) is the lowest ceiling: a master signed on website-only terms does not
-   * cover Starter + AI Receptionist, so that upgrade re-signs.
+   * cover Pro, so that upgrade re-signs.
    */
   tierCeiling: PortalPlan;
   /** Epoch ms. */
@@ -110,7 +110,7 @@ export function raiseTierCeiling(
  *
  * The ceiling is the highest plan they are already being billed for: they demonstrably signed
  * something that authorised it. It starts from the lowest plan, `website`, so an account
- * holding only website sites is not credited with Starter + AI terms it never signed. Returns null for an account with no sites, which has nothing
+ * holding only website sites is not credited with Pro terms it never signed. Returns null for an account with no sites, which has nothing
  * to infer from and genuinely needs a first signature.
  */
 export function legacyMasterFrom(

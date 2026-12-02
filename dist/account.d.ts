@@ -27,7 +27,7 @@ import { PLAN_IDS } from "./plans.js";
  *
  * `website` (v1.45.0) is website only: no number, agent, call log or Customers board. `starter` is the same
  * id it always was and still includes the receptionist, but it is now shown as
- * "Starter + AI Receptionist", and `website` is the plan shown as "Starter".
+ * "Pro", and `website` is the plan shown as "Starter".
  */
 export type PortalPlan = (typeof PLAN_IDS)[number];
 export type PortalSiteStatus = "pending-onboarding" | "building" | "live";
@@ -973,14 +973,14 @@ export type PortalFeature = "calls" | "traffic" | "performance"
  | "leads"
 /**
  * The Customers board: customers, notes, jobs, job values, tags, follow-up reminders.
- * Every plan with a receptionist (Starter + AI, Growth, Enterprise; v1.47.0). Never web-only.
+ * Every plan with a receptionist (Pro, Growth, Enterprise; v1.47.0). Never web-only.
  */
  | "crm"
 /** Bookings and appointments (v1.47.0). Growth and Enterprise only. */
  | "calendar"
 /**
  * Customer-facing SMS and review requests. Growth and Enterprise only, and only once the
- * client's own A2P campaign is verified. Starter + AI has no campaign of its own.
+ * client's own A2P campaign is verified. Pro has no campaign of its own.
  */
  | "messaging"
 /**

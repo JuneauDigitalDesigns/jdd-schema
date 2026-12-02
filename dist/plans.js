@@ -9,7 +9,7 @@
  *   | id           | shown as                    | short form     |
  *   | ------------ | --------------------------- | -------------- |
  *   | `website`    | Starter                     | Starter        |
- *   | `starter`    | Starter + AI Receptionist   | Starter + AI   |
+ *   | `starter`    | Pro                         | Pro            |
  *   | `growth`     | Growth                      | Growth         |
  *   | `enterprise` | Enterprise                  | Enterprise     |
  *
@@ -23,7 +23,7 @@
 export const PLAN_IDS = ["website", "starter", "growth", "enterprise"];
 export const PLAN_LABELS = {
     website: { name: "Starter", short: "Starter" },
-    starter: { name: "Starter + AI Receptionist", short: "Starter + AI" },
+    starter: { name: "Pro", short: "Pro" },
     growth: { name: "Growth", short: "Growth" },
     enterprise: { name: "Enterprise", short: "Enterprise" },
 };

@@ -9,7 +9,7 @@
  *   | id           | shown as                    | short form     |
  *   | ------------ | --------------------------- | -------------- |
  *   | `website`    | Starter                     | Starter        |
- *   | `starter`    | Starter + AI Receptionist   | Starter + AI   |
+ *   | `starter`    | Pro                         | Pro            |
  *   | `growth`     | Growth                      | Growth         |
  *   | `enterprise` | Enterprise                  | Enterprise     |
  *
@@ -25,7 +25,7 @@ type Plan = (typeof PLAN_IDS)[number];
 export interface PlanLabel {
     /** The plan's name, written exactly so wherever a plan is named. */
     name: string;
-    /** For tight chips only. Equal to `name` except for Starter + AI Receptionist. */
+    /** For tight chips only. Equal to `name` for every plan. */
     short: string;
 }
 export declare const PLAN_LABELS: Readonly<Record<Plan, PlanLabel>>;
