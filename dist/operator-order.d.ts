@@ -20,7 +20,10 @@ export declare const ORDER_STATUSES: readonly ["draft", "terms-accepted", "await
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 /** True when `from → to` is a legal move. Same-status writes are always allowed (field edits). */
 export declare function canTransition(from: OrderStatus, to: OrderStatus): boolean;
-/** Statuses that mean money has moved. */
+/**
+ * Statuses that mean the payment step is settled: money has moved, or, on a free-trial order
+ * (v1.49.0), the card has been saved for the charge when the trial ends.
+ */
 export declare function isOrderPaid(status: OrderStatus): boolean;
 export declare const ORDER_KEY_PREFIX = "jdd:order:";
 export declare const orderKey: (id: string) => string;
@@ -58,13 +61,28 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     }, {
         search?: boolean | undefined;
     }>>;
-    pricing: z.ZodObject<{
+    /**
+     * How the order is billed. `standard`: both fees are charged at close. `trial` (v1.49.0): the
+     * 14-day free trial, where the card is saved at close, nothing is charged, and both fees are
+     * charged when the trial ends, fourteen days after the client submits their onboarding form.
+     * Chosen before the terms, because the terms read or sent say which one applies.
+     */
+    pricing: z.ZodDiscriminatedUnion<"kind", [z.ZodObject<{
         kind: z.ZodLiteral<"standard">;
     }, "strip", z.ZodTypeAny, {
         kind: "standard";
     }, {
         kind: "standard";
-    }>;
+    }>, z.ZodObject<{
+        kind: z.ZodLiteral<"trial">;
+        days: z.ZodLiteral<14>;
+    }, "strip", z.ZodTypeAny, {
+        days: 14;
+        kind: "trial";
+    }, {
+        days: 14;
+        kind: "trial";
+    }>]>;
     client: z.ZodObject<{
         legalName: z.ZodString;
         dba: z.ZodOptional<z.ZodString>;
@@ -119,9 +137,16 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
         paidAt: z.ZodOptional<z.ZodNumber>;
         /** Stripe recorded the client ticking the ToS box on its own page. */
         tosAcceptedOnStripe: z.ZodOptional<z.ZodBoolean>;
+        /**
+         * A free-trial order (v1.49.0): when the card was saved, and which card. Nothing was
+         * charged, so `paidAt` and `amountTotal` stay absent on a trial order.
+         */
+        cardSavedAt: z.ZodOptional<z.ZodNumber>;
+        paymentMethodId: z.ZodOptional<z.ZodString>;
     }, "strip", z.ZodTypeAny, {
         stripeCustomerId: string;
         method: "link" | "dashboard-moto";
+        paymentMethodId?: string | undefined;
         checkoutSessionId?: string | undefined;
         checkoutUrl?: string | undefined;
         shortCode?: string | undefined;
@@ -130,9 +155,11 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
         amountTotal?: number | undefined;
         paidAt?: number | undefined;
         tosAcceptedOnStripe?: boolean | undefined;
+        cardSavedAt?: number | undefined;
     }, {
         stripeCustomerId: string;
         method: "link" | "dashboard-moto";
+        paymentMethodId?: string | undefined;
         checkoutSessionId?: string | undefined;
         checkoutUrl?: string | undefined;
         shortCode?: string | undefined;
@@ -141,6 +168,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
         amountTotal?: number | undefined;
         paidAt?: number | undefined;
         tosAcceptedOnStripe?: boolean | undefined;
+        cardSavedAt?: number | undefined;
     }>>;
     invite: z.ZodOptional<z.ZodObject<{
         kind: z.ZodEnum<["invitation", "existing-login"]>;
@@ -197,6 +225,9 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     period: "monthly" | "annual";
     pricing: {
         kind: "standard";
+    } | {
+        days: 14;
+        kind: "trial";
     };
     vertical: string;
     events: {
@@ -215,6 +246,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     payment?: {
         stripeCustomerId: string;
         method: "link" | "dashboard-moto";
+        paymentMethodId?: string | undefined;
         checkoutSessionId?: string | undefined;
         checkoutUrl?: string | undefined;
         shortCode?: string | undefined;
@@ -223,6 +255,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
         amountTotal?: number | undefined;
         paidAt?: number | undefined;
         tosAcceptedOnStripe?: boolean | undefined;
+        cardSavedAt?: number | undefined;
     } | undefined;
     invite?: {
         kind: "invitation" | "existing-login";
@@ -255,6 +288,9 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     period: "monthly" | "annual";
     pricing: {
         kind: "standard";
+    } | {
+        days: 14;
+        kind: "trial";
     };
     vertical: string;
     events: {
@@ -273,6 +309,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     payment?: {
         stripeCustomerId: string;
         method: "link" | "dashboard-moto";
+        paymentMethodId?: string | undefined;
         checkoutSessionId?: string | undefined;
         checkoutUrl?: string | undefined;
         shortCode?: string | undefined;
@@ -281,6 +318,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
         amountTotal?: number | undefined;
         paidAt?: number | undefined;
         tosAcceptedOnStripe?: boolean | undefined;
+        cardSavedAt?: number | undefined;
     } | undefined;
     invite?: {
         kind: "invitation" | "existing-login";
@@ -313,6 +351,9 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     period: "monthly" | "annual";
     pricing: {
         kind: "standard";
+    } | {
+        days: 14;
+        kind: "trial";
     };
     vertical: string;
     events: {
@@ -331,6 +372,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     payment?: {
         stripeCustomerId: string;
         method: "link" | "dashboard-moto";
+        paymentMethodId?: string | undefined;
         checkoutSessionId?: string | undefined;
         checkoutUrl?: string | undefined;
         shortCode?: string | undefined;
@@ -339,6 +381,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
         amountTotal?: number | undefined;
         paidAt?: number | undefined;
         tosAcceptedOnStripe?: boolean | undefined;
+        cardSavedAt?: number | undefined;
     } | undefined;
     invite?: {
         kind: "invitation" | "existing-login";
@@ -371,6 +414,9 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     period: "monthly" | "annual";
     pricing: {
         kind: "standard";
+    } | {
+        days: 14;
+        kind: "trial";
     };
     vertical: string;
     events: {
@@ -389,6 +435,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     payment?: {
         stripeCustomerId: string;
         method: "link" | "dashboard-moto";
+        paymentMethodId?: string | undefined;
         checkoutSessionId?: string | undefined;
         checkoutUrl?: string | undefined;
         shortCode?: string | undefined;
@@ -397,6 +444,7 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
         amountTotal?: number | undefined;
         paidAt?: number | undefined;
         tosAcceptedOnStripe?: boolean | undefined;
+        cardSavedAt?: number | undefined;
     } | undefined;
     invite?: {
         kind: "invitation" | "existing-login";
@@ -407,6 +455,8 @@ export declare const zOperatorOrder: z.ZodEffects<z.ZodObject<{
     convertedAt?: number | undefined;
 }>;
 export type OperatorOrder = z.infer<typeof zOperatorOrder>;
+/** Is this order a 14-day free trial (card saved at close, nothing charged)? */
+export declare function isTrialOrder(order: Pick<OperatorOrder, "pricing">): boolean;
 export type CloseStep = "order" | "terms" | "payment" | "setup" | "sms" | "done";
 /**
  * Plans that register for A2P during the close. Website, Starter and the legacy web-only

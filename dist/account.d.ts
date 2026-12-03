@@ -22,6 +22,7 @@
 import { z } from "zod";
 import { type MasterAgreementRef } from "./agreement.js";
 import { PLAN_IDS } from "./plans.js";
+import { type SiteTrial } from "./trial.js";
 /**
  * A plan id. Labels, rank and the receptionist question live in plans.ts; never display the id.
  *
@@ -228,6 +229,11 @@ export interface PortalSite {
      * `siteFeature(site, "pastCalls")`, never directly as a sign of a live receptionist.
      */
     callHistory?: CallHistory;
+    /**
+     * The 14-day free trial this site was closed on (v1.49.0). Absent on every site that paid at
+     * close. See `SiteTrial` for what each field means and when it is written.
+     */
+    trial?: SiteTrial;
 }
 /** A site's past call log, kept after its receptionist ended. See `PortalSite.callHistory`. */
 export interface CallHistory {
@@ -339,23 +345,23 @@ export declare const zPortalSite: z.ZodObject<{
     }, "strip", z.ZodTypeAny, {
         status: "scheduled" | "active" | "ending";
         since: number;
-        startsAt?: number | undefined;
         endsAt?: number | undefined;
+        startsAt?: number | undefined;
     }, {
         status: "scheduled" | "active" | "ending";
         since: number;
-        startsAt?: number | undefined;
         endsAt?: number | undefined;
+        startsAt?: number | undefined;
     }>, {
         status: "scheduled" | "active" | "ending";
         since: number;
-        startsAt?: number | undefined;
         endsAt?: number | undefined;
+        startsAt?: number | undefined;
     }, {
         status: "scheduled" | "active" | "ending";
         since: number;
-        startsAt?: number | undefined;
         endsAt?: number | undefined;
+        startsAt?: number | undefined;
     }>>;
     callHistory: z.ZodOptional<z.ZodObject<{
         airtableBaseId: z.ZodString;
@@ -369,6 +375,22 @@ export declare const zPortalSite: z.ZodObject<{
         airtableBaseId: string;
         retellAgentId: string | null;
         endedAt: number;
+    }>>;
+    trial: z.ZodOptional<z.ZodObject<{
+        days: z.ZodNumber;
+        paymentMethodId: z.ZodOptional<z.ZodString>;
+        startedAt: z.ZodOptional<z.ZodNumber>;
+        endsAt: z.ZodOptional<z.ZodNumber>;
+    }, "strip", z.ZodTypeAny, {
+        days: number;
+        paymentMethodId?: string | undefined;
+        startedAt?: number | undefined;
+        endsAt?: number | undefined;
+    }, {
+        days: number;
+        paymentMethodId?: string | undefined;
+        startedAt?: number | undefined;
+        endsAt?: number | undefined;
     }>>;
 }, "strip", z.ZodTypeAny, {
     status: "pending-onboarding" | "building" | "live";
@@ -409,13 +431,19 @@ export declare const zPortalSite: z.ZodObject<{
     searchAddon?: {
         status: "scheduled" | "active" | "ending";
         since: number;
-        startsAt?: number | undefined;
         endsAt?: number | undefined;
+        startsAt?: number | undefined;
     } | undefined;
     callHistory?: {
         airtableBaseId: string;
         retellAgentId: string | null;
         endedAt: number;
+    } | undefined;
+    trial?: {
+        days: number;
+        paymentMethodId?: string | undefined;
+        startedAt?: number | undefined;
+        endsAt?: number | undefined;
     } | undefined;
 }, {
     status: "pending-onboarding" | "building" | "live";
@@ -456,13 +484,19 @@ export declare const zPortalSite: z.ZodObject<{
     searchAddon?: {
         status: "scheduled" | "active" | "ending";
         since: number;
-        startsAt?: number | undefined;
         endsAt?: number | undefined;
+        startsAt?: number | undefined;
     } | undefined;
     callHistory?: {
         airtableBaseId: string;
         retellAgentId: string | null;
         endedAt: number;
+    } | undefined;
+    trial?: {
+        days: number;
+        paymentMethodId?: string | undefined;
+        startedAt?: number | undefined;
+        endsAt?: number | undefined;
     } | undefined;
 }>;
 export declare const zPortalAccount: z.ZodObject<{
@@ -539,23 +573,23 @@ export declare const zPortalAccount: z.ZodObject<{
         }, "strip", z.ZodTypeAny, {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         }, {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         }>, {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         }, {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         }>>;
         callHistory: z.ZodOptional<z.ZodObject<{
             airtableBaseId: z.ZodString;
@@ -569,6 +603,22 @@ export declare const zPortalAccount: z.ZodObject<{
             airtableBaseId: string;
             retellAgentId: string | null;
             endedAt: number;
+        }>>;
+        trial: z.ZodOptional<z.ZodObject<{
+            days: z.ZodNumber;
+            paymentMethodId: z.ZodOptional<z.ZodString>;
+            startedAt: z.ZodOptional<z.ZodNumber>;
+            endsAt: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            days: number;
+            paymentMethodId?: string | undefined;
+            startedAt?: number | undefined;
+            endsAt?: number | undefined;
+        }, {
+            days: number;
+            paymentMethodId?: string | undefined;
+            startedAt?: number | undefined;
+            endsAt?: number | undefined;
         }>>;
     }, "strip", z.ZodTypeAny, {
         status: "pending-onboarding" | "building" | "live";
@@ -609,13 +659,19 @@ export declare const zPortalAccount: z.ZodObject<{
         searchAddon?: {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         } | undefined;
         callHistory?: {
             airtableBaseId: string;
             retellAgentId: string | null;
             endedAt: number;
+        } | undefined;
+        trial?: {
+            days: number;
+            paymentMethodId?: string | undefined;
+            startedAt?: number | undefined;
+            endsAt?: number | undefined;
         } | undefined;
     }, {
         status: "pending-onboarding" | "building" | "live";
@@ -656,13 +712,19 @@ export declare const zPortalAccount: z.ZodObject<{
         searchAddon?: {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         } | undefined;
         callHistory?: {
             airtableBaseId: string;
             retellAgentId: string | null;
             endedAt: number;
+        } | undefined;
+        trial?: {
+            days: number;
+            paymentMethodId?: string | undefined;
+            startedAt?: number | undefined;
+            endsAt?: number | undefined;
         } | undefined;
     }>, "many">;
     createdAt: z.ZodNumber;
@@ -721,13 +783,19 @@ export declare const zPortalAccount: z.ZodObject<{
         searchAddon?: {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         } | undefined;
         callHistory?: {
             airtableBaseId: string;
             retellAgentId: string | null;
             endedAt: number;
+        } | undefined;
+        trial?: {
+            days: number;
+            paymentMethodId?: string | undefined;
+            startedAt?: number | undefined;
+            endsAt?: number | undefined;
         } | undefined;
     }[];
     createdAt: number;
@@ -786,13 +854,19 @@ export declare const zPortalAccount: z.ZodObject<{
         searchAddon?: {
             status: "scheduled" | "active" | "ending";
             since: number;
-            startsAt?: number | undefined;
             endsAt?: number | undefined;
+            startsAt?: number | undefined;
         } | undefined;
         callHistory?: {
             airtableBaseId: string;
             retellAgentId: string | null;
             endedAt: number;
+        } | undefined;
+        trial?: {
+            days: number;
+            paymentMethodId?: string | undefined;
+            startedAt?: number | undefined;
+            endsAt?: number | undefined;
         } | undefined;
     }[];
     createdAt: number;

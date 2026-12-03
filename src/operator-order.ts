@@ -18,6 +18,7 @@
 import { z } from "zod";
 import type { A2pStatus, PortalPlan, PortalSite, ReceptionistMode } from "./account.js";
 import { PLAN_IDS } from "./plans.js";
+import { TRIAL_DAYS, trialAllowed } from "./trial.js";
 
 // ── Status ──────────────────────────────────────────────────────────────────
 
@@ -55,7 +56,10 @@ export function canTransition(from: OrderStatus, to: OrderStatus): boolean {
   return from === to || TRANSITIONS[from].includes(to);
 }
 
-/** Statuses that mean money has moved. */
+/**
+ * Statuses that mean the payment step is settled: money has moved, or, on a free-trial order
+ * (v1.49.0), the card has been saved for the charge when the trial ends.
+ */
 export function isOrderPaid(status: OrderStatus): boolean {
   return status === "paid" || status === "fulfilled";
 }
@@ -87,7 +91,16 @@ const zOperatorOrderShape = z.object({
   period: z.enum(["monthly", "annual"]),
   /** Paid add-ons sold with the order. `search`: the $197-a-month Search add-on for this site. */
   addons: z.object({ search: z.boolean().optional() }).optional(),
-  pricing: z.object({ kind: z.literal("standard") }),
+  /**
+   * How the order is billed. `standard`: both fees are charged at close. `trial` (v1.49.0): the
+   * 14-day free trial, where the card is saved at close, nothing is charged, and both fees are
+   * charged when the trial ends, fourteen days after the client submits their onboarding form.
+   * Chosen before the terms, because the terms read or sent say which one applies.
+   */
+  pricing: z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("standard") }),
+    z.object({ kind: z.literal("trial"), days: z.literal(TRIAL_DAYS) }),
+  ]),
   client: z.object({
     legalName: z.string().min(1),
     dba: z.string().optional(),
@@ -125,6 +138,12 @@ const zOperatorOrderShape = z.object({
       paidAt: z.number().optional(),
       /** Stripe recorded the client ticking the ToS box on its own page. */
       tosAcceptedOnStripe: z.boolean().optional(),
+      /**
+       * A free-trial order (v1.49.0): when the card was saved, and which card. Nothing was
+       * charged, so `paidAt` and `amountTotal` stay absent on a trial order.
+       */
+      cardSavedAt: z.number().optional(),
+      paymentMethodId: z.string().optional(),
     })
     .optional(),
   invite: z
@@ -158,9 +177,21 @@ export const zOperatorOrder = zOperatorOrderShape.superRefine((order, ctx) => {
       message: "A website order has no receptionist, so it carries no receptionistMode.",
     });
   }
+  if (order.pricing.kind === "trial" && !trialAllowed(order.plan)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["pricing"],
+      message: "A free trial is offered on Starter, Pro and Growth only.",
+    });
+  }
 });
 
 export type OperatorOrder = z.infer<typeof zOperatorOrder>;
+
+/** Is this order a 14-day free trial (card saved at close, nothing charged)? */
+export function isTrialOrder(order: Pick<OperatorOrder, "pricing">): boolean {
+  return order.pricing.kind === "trial";
+}
 
 // ── Resume ──────────────────────────────────────────────────────────────────
 
@@ -247,7 +278,8 @@ export function readinessFor(input: {
     switch (order.status) {
       case "paid":
       case "fulfilled":
-        return { value: "Paid", tone: "ok" };
+        // A trial order is settled with a saved card, not a payment: nothing has been charged.
+        return order.pricing.kind === "trial" ? { value: "Free trial", tone: "ok" } : { value: "Paid", tone: "ok" };
       case "awaiting-payment":
         return { value: "Link sent", tone: "warn" };
       case "expired":

@@ -23,6 +23,7 @@
 import { z } from "zod";
 import { zMasterAgreementRef, type MasterAgreementRef } from "./agreement.js";
 import { PLAN_IDS } from "./plans.js";
+import { zSiteTrial, type SiteTrial } from "./trial.js";
 
 /**
  * A plan id. Labels, rank and the receptionist question live in plans.ts; never display the id.
@@ -253,6 +254,11 @@ export interface PortalSite {
    * `siteFeature(site, "pastCalls")`, never directly as a sign of a live receptionist.
    */
   callHistory?: CallHistory;
+  /**
+   * The 14-day free trial this site was closed on (v1.49.0). Absent on every site that paid at
+   * close. See `SiteTrial` for what each field means and when it is written.
+   */
+  trial?: SiteTrial;
 }
 
 /** A site's past call log, kept after its receptionist ended. See `PortalSite.callHistory`. */
@@ -369,6 +375,8 @@ export const zPortalSite = z.object({
       endedAt: z.number(),
     })
     .optional(),
+  // v1.49.0. Same reason as callHistory: a plain object strips what it doesn't declare.
+  trial: zSiteTrial.optional(),
 });
 
 export const zPortalAccount = z.object({
