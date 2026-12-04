@@ -22,6 +22,7 @@
 import { z } from "zod";
 import { zMasterAgreementRef } from "./agreement.js";
 import { PLAN_IDS } from "./plans.js";
+import { zSiteTrial } from "./trial.js";
 export const A2P_STATUSES = [
     "not-applicable",
     "none",
@@ -89,6 +90,8 @@ export const zPortalSite = z.object({
         endedAt: z.number(),
     })
         .optional(),
+    // v1.49.0. Same reason as callHistory: a plain object strips what it doesn't declare.
+    trial: zSiteTrial.optional(),
 });
 export const zPortalAccount = z.object({
     email: z.string().min(1),

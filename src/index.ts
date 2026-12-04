@@ -134,3 +134,10 @@ export * from "./plans.js";
 //           `connecting` until the A2P campaign verifies. `hasCrmPlan` became two helpers,
 //           `hasCustomersEntitlement` and `hasGrowthEntitlement`. A consumer with an exhaustive
 //           `Record<PortalFeature, …>` needs a `calendar` entry.
+// v1.49.0 — the 14-day free trial (Xander, 2026-12-03). `OperatorOrder.pricing` gains
+//           `{ kind: "trial", days: 14 }`, refused on Enterprise (`TRIAL_PLANS`: website, starter,
+//           growth). A trial order is settled by a saved card (`payment.cardSavedAt`,
+//           `payment.paymentMethodId`), not a payment, and its Payment light reads "Free trial".
+//           `PortalSite.trial` ({ days, paymentMethodId?, startedAt?, endsAt? }) carries it to the
+//           portal: the clock starts at onboarding submission and `trialEndFor` is exactly 14 days on.
+export * from "./trial.js";
