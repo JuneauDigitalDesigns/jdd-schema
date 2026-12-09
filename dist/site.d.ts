@@ -60,6 +60,9 @@ export interface ServicePageCopy {
     intro: string;
     expect?: string[];
     faq: FaqItem[];
+    body?: string[];
+    includedNotes?: string[];
+    signNotes?: string[];
 }
 export interface Project {
     t: string;
