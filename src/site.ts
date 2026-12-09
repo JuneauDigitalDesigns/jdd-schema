@@ -71,6 +71,11 @@ export interface ServicePageCopy {
   intro: string;      // answer-first, 2-3 sentences
   expect?: string[];  // what to expect, only from stated facts
   faq: FaqItem[];
+  // v1.50.0: the console's service-page copy (since 2026-11-11), which every trade's service
+  // detail renders. Without them a generated site.ts failed the client repo's type check.
+  body?: string[];          // "About {service}" paragraphs
+  includedNotes?: string[]; // one line per `included` item, same order; "" when unknown
+  signNotes?: string[];     // one line per `typicalJobs` item, same order; "" when unknown
 }
 
 export interface Project {

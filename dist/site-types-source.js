@@ -64,6 +64,9 @@ export interface ServicePageCopy {
   intro: string;
   expect?: string[];
   faq: FaqItem[];
+  body?: string[];          // v1.50.0: "About {service}" paragraphs
+  includedNotes?: string[]; // one line per included item, same order
+  signNotes?: string[];     // one line per typicalJobs item, same order
 }
 
 export interface Project {
