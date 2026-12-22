@@ -10,7 +10,17 @@
 /** v1.34.0: `town` is Q1 ("Which town was this job in?"), asked under each photo; absent or blank
  *  = not answered ("Not sure"). */
 /** v1.41.0: `before` is the same job before the work, beside this photo (the after). */
-export type ImageMeta = { url: string; filename: string; alt: string; town?: string; before?: { url: string; filename: string; alt: string } };
+/** v1.52.0: `service` is the name of the service the photo shows ("Which job is this?") and `year` the
+ *  year it was done. Both optional; absent or blank = not answered. The client's own words go in `alt`. */
+export type ImageMeta = {
+  url: string;
+  filename: string;
+  alt: string;
+  town?: string;
+  before?: { url: string; filename: string; alt: string };
+  service?: string;
+  year?: string;
+};
 
 export interface OnboardingSubmission {
   selectedPlan: "website" | "starter" | "growth" | "enterprise";

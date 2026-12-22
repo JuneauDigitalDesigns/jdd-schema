@@ -141,3 +141,9 @@ export * from "./plans.js";
 //           `PortalSite.trial` ({ days, paymentMethodId?, startedAt?, endsAt? }) carries it to the
 //           portal: the clock starts at onboarding submission and `trialEndFor` is exactly 14 days on.
 export * from "./trial.js";
+// v1.52.0 — the shorter onboarding form (Xander, 2026-12-22). One list of photos, each naming the
+//           service, town and year it shows (`ImageMeta.service`, `.year`); an owner photo, a crew or
+//           truck photo, the owner's story and "Are you insured?", mapped to the fields the site
+//           already had; `ringFirstPhone` and `webAddressManager` on the envelope only, never on a
+//           site; `seasonalPrograms` a client can tap; and an Enterprise extra site takes whatever it
+//           left blank from the primary, its services included.

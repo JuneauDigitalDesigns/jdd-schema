@@ -106,6 +106,16 @@ export interface IndustryMenu {
     /** What this vertical's bespoke template needs beyond the fields above. Optional: absent for
      *  any vertical with no bespoke template (see TemplateSlots header). */
     templateSlots?: TemplateSlots;
+    /**
+     * v1.52.0: seasonal programs the client can tap instead of describing each season. The chip reads
+     * `{label} {body}` ("Spring AC tune-ups") and a tapped one is submitted as that season. Approved
+     * by Xander, 2026-12-22 (N16). Trades with `templateSlots.seasons` describe theirs instead.
+     */
+    seasonalPrograms?: {
+        key: string;
+        label: string;
+        body: string;
+    }[];
 }
 /**
  * Tone options, shared across every industry.

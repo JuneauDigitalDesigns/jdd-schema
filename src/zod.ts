@@ -13,7 +13,7 @@
 import { z } from "zod";
 import { PROFILE_KINDS } from "./profiles.js";
 import { PLAN_IDS } from "./plans.js";
-import { receptionistModeProblem } from "./intake.js";
+import { WEB_ADDRESS_MANAGERS, receptionistModeProblem } from "./intake.js";
 
 const plan = z.enum(PLAN_IDS);
 
@@ -39,6 +39,9 @@ export const zImageMeta = z.object({
   town: z.string().optional(),
   // v1.41.0: the same job BEFORE the work, beside this photo (the after). The client's own upload.
   before: z.object({ url: z.string(), filename: z.string(), alt: z.string() }).optional(),
+  // v1.52.0: which service the photo shows (by name), and the year the job was done.
+  service: z.string().optional(),
+  year: z.string().optional(),
 });
 
 const svc = z.object({
@@ -141,6 +144,9 @@ const zIntakeShape = z.object({
   siteCount: z.number().int().positive().optional(),
   sites: z.array(zSiteContent).min(1),
   smsAlerts: zSmsAlerts.nullish(),
+  // v1.52.0. Declared or silently dropped, as above.
+  ringFirstPhone: z.string().optional(),
+  webAddressManager: z.enum(WEB_ADDRESS_MANAGERS).optional(),
 });
 
 function planModeRefinement(planKey: "plan" | "selectedPlan", legacy: boolean) {
@@ -264,6 +270,9 @@ export const zBrandIntakeSubmission = z
         monogram: zImageMeta.optional(),
         heroSlides: z.array(zImageMeta).default([]),
         aboutFeature: zImageMeta.optional(),
+        // v1.52.0: the owner's photo, and one of the crew or the truck.
+        ownerPhoto: zImageMeta.optional(),
+        crewPhoto: zImageMeta.optional(),
       })
       .passthrough(),
     existingWebsiteUrl: z.string().default(""),
@@ -290,6 +299,11 @@ export const zBrandIntakeSubmission = z
     customerQuestions: z.array(zQuestion).optional(),
     // v1.34.0 (local SEO, 2026-11-12): Q2, the towns the client gets the most work from.
     topTowns: z.array(z.string()).optional(),
+    // v1.52.0 (the shorter form, 2026-12-22). Absent = not answered.
+    insured: z.boolean().optional(),
+    ownerStory: z.string().optional(),
+    ringFirstPhone: z.string().optional(),
+    webAddressManager: z.enum(WEB_ADDRESS_MANAGERS).optional(),
     additionalSites: z
       .array(
         z
