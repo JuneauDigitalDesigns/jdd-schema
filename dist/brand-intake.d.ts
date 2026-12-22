@@ -9,7 +9,7 @@
  * This is additive to the legacy OnboardingSubmission / mapPayloadToIntake, which
  * remain until the agency form is rebuilt to post this shape.
  */
-import type { Intake } from "./intake.js";
+import type { Intake, WebAddressManager } from "./intake.js";
 import type { ImageMeta } from "./submission.js";
 import { BrandDirection } from "./brand-direction.js";
 import { PalettePick } from "./palette.js";
@@ -87,13 +87,12 @@ export interface BrandIntakeSubmission {
     brandDirection: BrandDirection;
     palette: PalettePick;
     hasLogo: boolean;
-    /** `logo` is the wordmark (the footer's); `monogram` (v1.42.0) the square mark in the nav. */
-    images: {
-        logo?: ImageMeta;
-        monogram?: ImageMeta;
-        heroSlides: ImageMeta[];
-        aboutFeature?: ImageMeta;
-    };
+    /**
+     * `logo` is the wordmark (the footer's); `monogram` (v1.42.0) the square mark in the nav.
+     * `heroSlides` is the client's one list of photos (v1.52.0): each may name the service, town and
+     * year it shows. `ownerPhoto` and `crewPhoto` go on the About page.
+     */
+    images: SubmittedImages;
     existingWebsiteUrl: string;
     /** No longer asked; it's a post-launch promo, editable in the console any time. */
     announcement?: string;
@@ -147,9 +146,28 @@ export interface BrandIntakeSubmission {
     }[];
     /** v1.34.0: Q2 "Which towns do you get the most work from?". Up to 3 of `serviceArea`. */
     topTowns?: string[];
+    /** "Are you insured?" */
+    insured?: boolean;
+    /** "How did you get started?", in the owner's own words. */
+    ownerStory?: string;
+    /** "Which phone should ring first?" Carried on the envelope, never on a site. */
+    ringFirstPhone?: string;
+    /** "Who looks after your web address?" Carried on the envelope, never on a site. */
+    webAddressManager?: WebAddressManager;
     additionalSites?: AdditionalBrandSite[];
 }
-/** Enterprise additional site — facts + palette + direction; copy is generated. */
+export interface SubmittedImages {
+    logo?: ImageMeta;
+    monogram?: ImageMeta;
+    heroSlides: ImageMeta[];
+    aboutFeature?: ImageMeta;
+    ownerPhoto?: ImageMeta;
+    crewPhoto?: ImageMeta;
+}
+/**
+ * Enterprise additional site — facts + palette + direction; copy is generated. Anything left blank
+ * is taken from the primary site (v1.52.0: its services and brand direction too).
+ */
 export interface AdditionalBrandSite {
     brandName: string;
     brandShort: string;

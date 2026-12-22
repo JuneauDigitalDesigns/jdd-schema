@@ -24,6 +24,9 @@ export interface SmsAlerts {
     /** ISO UTC of the consent this snapshot reflects, or null. */
     consentedAt: string | null;
 }
+/** Who looks after the client's web address (v1.52.0): "I do", "Someone else", "Not sure", "I don't have one". */
+export declare const WEB_ADDRESS_MANAGERS: readonly ["owner", "someone-else", "not-sure", "none"];
+export type WebAddressManager = (typeof WEB_ADDRESS_MANAGERS)[number];
 /** Mapper output: siteCount is always populated. */
 export interface Intake {
     plan: "website" | "starter" | "growth" | "enterprise";
@@ -48,6 +51,15 @@ export interface Intake {
     siteCount: number;
     sites: SiteContent[];
     smsAlerts?: SmsAlerts | null;
+    /**
+     * v1.52.0: the phone that rings first ("Which phone should ring first?"), when it isn't the
+     * business number. Usually the owner's own cell, so it lives here and never on SiteContent:
+     * every SiteContent field is written into the client's repo. onboard.js uses it as the first
+     * CLIENT_FORWARD_PHONE of the first site.
+     */
+    ringFirstPhone?: string;
+    /** v1.52.0: who can change the client's web address settings. For JDD, never shown on the site. */
+    webAddressManager?: WebAddressManager;
 }
 /**
  * The lead-capture mode a plan's website forms use, and the ONLY place the mapping lives.
@@ -92,6 +104,9 @@ export interface IntakeEnvelope {
     siteCount?: number;
     sites: SiteContent[];
     smsAlerts?: SmsAlerts | null;
+    /** v1.52.0, see `Intake`. */
+    ringFirstPhone?: string;
+    webAddressManager?: WebAddressManager;
 }
 /**
  * One record on the `jdd:intake:*` KV queue. Produced by

@@ -2,6 +2,8 @@
  * The intake envelope + the KV queue record that carries it between the agency
  * site (producer) and the jdd-ops console (consumer).
  */
+/** Who looks after the client's web address (v1.52.0): "I do", "Someone else", "Not sure", "I don't have one". */
+export const WEB_ADDRESS_MANAGERS = ["owner", "someone-else", "not-sure", "none"];
 /**
  * The lead-capture mode a plan's website forms use, and the ONLY place the mapping lives.
  *

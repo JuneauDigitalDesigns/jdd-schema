@@ -30,6 +30,10 @@ export interface SmsAlerts {
   consentedAt: string | null;
 }
 
+/** Who looks after the client's web address (v1.52.0): "I do", "Someone else", "Not sure", "I don't have one". */
+export const WEB_ADDRESS_MANAGERS = ["owner", "someone-else", "not-sure", "none"] as const;
+export type WebAddressManager = (typeof WEB_ADDRESS_MANAGERS)[number];
+
 /** Mapper output: siteCount is always populated. */
 export interface Intake {
   plan: "website" | "starter" | "growth" | "enterprise";
@@ -54,6 +58,15 @@ export interface Intake {
   siteCount: number;
   sites: SiteContent[];
   smsAlerts?: SmsAlerts | null;
+  /**
+   * v1.52.0: the phone that rings first ("Which phone should ring first?"), when it isn't the
+   * business number. Usually the owner's own cell, so it lives here and never on SiteContent:
+   * every SiteContent field is written into the client's repo. onboard.js uses it as the first
+   * CLIENT_FORWARD_PHONE of the first site.
+   */
+  ringFirstPhone?: string;
+  /** v1.52.0: who can change the client's web address settings. For JDD, never shown on the site. */
+  webAddressManager?: WebAddressManager;
 }
 
 /**
@@ -118,6 +131,9 @@ export interface IntakeEnvelope {
   siteCount?: number;
   sites: SiteContent[];
   smsAlerts?: SmsAlerts | null;
+  /** v1.52.0, see `Intake`. */
+  ringFirstPhone?: string;
+  webAddressManager?: WebAddressManager;
 }
 
 /**

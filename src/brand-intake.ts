@@ -21,7 +21,7 @@ import type {
   Project,
   ServiceItem,
 } from "./site.js";
-import type { Intake } from "./intake.js";
+import type { Intake, WebAddressManager } from "./intake.js";
 import type { ImageMeta } from "./submission.js";
 import { BrandDirection } from "./brand-direction.js";
 import { DEFAULT_STRUCTURE } from "./structure.js";
@@ -115,8 +115,12 @@ export interface BrandIntakeSubmission {
   // ── Look & feel ──
   palette: PalettePick;
   hasLogo: boolean;
-  /** `logo` is the wordmark (the footer's); `monogram` (v1.42.0) the square mark in the nav. */
-  images: { logo?: ImageMeta; monogram?: ImageMeta; heroSlides: ImageMeta[]; aboutFeature?: ImageMeta };
+  /**
+   * `logo` is the wordmark (the footer's); `monogram` (v1.42.0) the square mark in the nav.
+   * `heroSlides` is the client's one list of photos (v1.52.0): each may name the service, town and
+   * year it shows. `ownerPhoto` and `crewPhoto` go on the About page.
+   */
+  images: SubmittedImages;
 
   // ── Existing site (fed to the copywriter's `url` scan) ──
   existingWebsiteUrl: string;
@@ -167,11 +171,33 @@ export interface BrandIntakeSubmission {
   /** v1.34.0: Q2 "Which towns do you get the most work from?". Up to 3 of `serviceArea`. */
   topTowns?: string[];
 
+  // ── v1.52.0 (the shorter form, 2026-12-22). Absent = not answered. ──
+  /** "Are you insured?" */
+  insured?: boolean;
+  /** "How did you get started?", in the owner's own words. */
+  ownerStory?: string;
+  /** "Which phone should ring first?" Carried on the envelope, never on a site. */
+  ringFirstPhone?: string;
+  /** "Who looks after your web address?" Carried on the envelope, never on a site. */
+  webAddressManager?: WebAddressManager;
+
   // ── Enterprise only ──
   additionalSites?: AdditionalBrandSite[];
 }
 
-/** Enterprise additional site — facts + palette + direction; copy is generated. */
+export interface SubmittedImages {
+  logo?: ImageMeta;
+  monogram?: ImageMeta;
+  heroSlides: ImageMeta[];
+  aboutFeature?: ImageMeta;
+  ownerPhoto?: ImageMeta;
+  crewPhoto?: ImageMeta;
+}
+
+/**
+ * Enterprise additional site — facts + palette + direction; copy is generated. Anything left blank
+ * is taken from the primary site (v1.52.0: its services and brand direction too).
+ */
 export interface AdditionalBrandSite {
   brandName: string;
   brandShort: string;
@@ -257,6 +283,20 @@ function cleanQuestions(list: { q: string; a: string }[] | undefined): { q: stri
     .map((x) => ({ q: x.q.trim(), a: (x.a ?? "").trim() }));
 }
 
+/** v1.52.0: the year a job was done, only when it is a plausible year. Never guessed. */
+function yearOf(raw: string | undefined): string | null {
+  const y = (raw ?? "").trim();
+  return /^(19|20)\d{2}$/.test(y) ? y : null;
+}
+
+/** The owner's story as the site carries it: one entry per paragraph, or nothing. */
+function storyFrom(raw: string | undefined): string[] {
+  return (raw ?? "")
+    .split(/\n\s*\n|\r?\n/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
 /** v1.42.0: the nav's monogram, as the site carries it, or nothing. A blank upload is no monogram. */
 export function monogramOf(m: { url?: string } | undefined): { nav: { logoImage: string } } | Record<string, never> {
   const url = (m?.url ?? "").trim();
@@ -325,7 +365,7 @@ function serviceDetailsFrom(
     // Every photo becomes a project tagged to the service (the page's proof block, and the
     // gate's photo fact). The form asks no caption: an uncaptioned photo's caption is the
     // service name, which is true and invented nothing, and is flagged so the console can
-    // offer a better one. loc and yr stay blank, never guessed.
+    // offer a better one. loc and yr are the client's or blank, never guessed.
     for (const p of photos) {
       const given = (p.alt ?? "").trim();
       if (!given) missing.push(`work.projects.${projects.length}.caption`);
@@ -334,7 +374,7 @@ function serviceDetailsFrom(
       // display line, shows the town and nothing more: never a street.
       const town = areaByLower.get((p.town ?? "").trim().toLowerCase());
       projects.push({
-        t: s.name, loc: town ?? "", yr: null, scope: s.name, size: "",
+        t: s.name, loc: town ?? "", yr: yearOf(p.year), scope: s.name, size: "",
         caption: alt, // never empty: it is the photo's alt text
         image: { url: p.url, alt },
         ...beforeOf(p, alt),
@@ -420,7 +460,7 @@ interface SiteFacts {
   brandDirection: BrandDirection;
   palette: PalettePick;
   hasLogo?: boolean;
-  images?: { logo?: ImageMeta; monogram?: ImageMeta; heroSlides: ImageMeta[]; aboutFeature?: ImageMeta };
+  images?: SubmittedImages;
   existingWebsiteUrl?: string;
   // vertical-templates-v1 (PLAN §3.2) — see BrandIntakeSubmission for the shape rationale.
   stats?: { key: string; value: string; label: string }[];
@@ -433,6 +473,8 @@ interface SiteFacts {
   profiles?: { kind: ProfileKind; url: string; label?: string }[];
   customerQuestions?: { q: string; a: string }[];
   topTowns?: string[];
+  insured?: boolean;
+  ownerStory?: string;
 }
 
 /** Empty copy fields at the RIGHT cardinality so the copywriter fills them in place. */
@@ -480,7 +522,19 @@ function buildScaffold(f: SiteFacts, plan: SiteContent["_meta"]["selectedPlan"])
   // "never asked" (empty, unflagged) for older clients only by this list, so a NEW mapper must
   // flag unconditionally. Areas and brands are optional per service and are not flagged.
   const siteArea = f.serviceArea && f.serviceArea.trim() ? splitList(f.serviceArea) : [];
-  const details = serviceDetailsFrom(f.serviceList, f.servicePrices, siteArea);
+  // v1.52.0: a photo in the one list that names a service is that service's photo, exactly as if it
+  // had been added on the service (still a hero slide too). The same upload never counts twice.
+  const photos = (f.images?.heroSlides ?? []).filter((p) => p && p.url && p.url.trim());
+  const placed = new Set<ImageMeta>();
+  const serviceList = f.serviceList.map((s) => {
+    const name = s.name.trim().toLowerCase();
+    const own = (s.photos ?? []).filter((p) => p && p.url && p.url.trim());
+    const mine = name ? photos.filter((p) => !placed.has(p) && (p.service ?? "").trim().toLowerCase() === name) : [];
+    for (const p of mine) placed.add(p);
+    const extra = mine.filter((p) => !own.some((o) => o.url === p.url));
+    return extra.length ? { ...s, photos: [...own, ...extra] } : s;
+  });
+  const details = serviceDetailsFrom(serviceList, f.servicePrices, siteArea);
   missing.push(...details.missing);
   flag("services.priceFrom", details.items.some((it) => it.priceFrom));
   flag("extensions.serviceAreaBusiness", typeof f.serviceAreaBusiness === "boolean");
@@ -492,22 +546,26 @@ function buildScaffold(f: SiteFacts, plan: SiteContent["_meta"]["selectedPlan"])
 
   // v1.34.0 (local SEO, 2026-11-12). Q1 under a general photo: a photo the client placed in a town
   // is a job in that town, so it also becomes an untagged project (the town page's "Recent jobs"
-  // and the town gate's job fact). It stays a hero slide too. No town, no project: it is a hero
-  // slide only, exactly as before. Its caption is flagged for the console, never written here.
+  // and the town gate's job fact). v1.52.0: so does one with a year or a few words. It stays a hero
+  // slide too. A photo the client said nothing about is a hero slide only, exactly as before. A
+  // missing caption is flagged for the console, never written here.
   const areaByLower = new Map(siteArea.map((a) => [a.toLowerCase(), a]));
   const townOf = (raw: string | undefined) => areaByLower.get((raw ?? "").trim().toLowerCase());
   const townProjects: Project[] = [];
-  for (const p of f.images?.heroSlides ?? []) {
+  for (const p of photos) {
+    if (placed.has(p)) continue;
     const town = townOf(p.town);
-    if (!town || !p.url || !p.url.trim()) continue;
     const given = (p.alt ?? "").trim();
+    const yr = yearOf(p.year);
+    if (!town && !given && !yr) continue;
+    const alt = given || town || f.brandName; // never empty: it is the photo's alt text
     if (!given) missing.push(`work.projects.${details.projects.length + townProjects.length}.caption`);
     townProjects.push({
-      t: "", loc: town, yr: null, scope: "", size: "",
-      caption: given || town, // never empty: it is the photo's alt text
-      image: { url: p.url, alt: given || town },
-      ...beforeOf(p, given || town),
-      town,
+      t: "", loc: town ?? "", yr, scope: "", size: "",
+      caption: alt,
+      image: { url: p.url, alt },
+      ...beforeOf(p, alt),
+      ...(town ? { town } : {}),
     });
   }
   // Q2: up to 3 of the client's own towns, as the service area spells them.
@@ -517,6 +575,15 @@ function buildScaffold(f: SiteFacts, plan: SiteContent["_meta"]["selectedPlan"])
     if (town && !topTowns.includes(town) && topTowns.length < TOP_TOWNS_MAX) topTowns.push(town);
   }
   flag("extensions.topTowns", topTowns.length > 0);
+
+  // v1.52.0: the About page's own facts.
+  const story = storyFrom(f.ownerStory);
+  const ownerPhoto = (f.images?.ownerPhoto?.url ?? "").trim();
+  const crewPhoto = (f.images?.crewPhoto?.url ?? "").trim();
+  flag("extensions.insured", typeof f.insured === "boolean");
+  flag("about.story", story.length > 0);
+  flag("images.owner.portrait", ownerPhoto);
+  flag("images.crew.photo", crewPhoto);
 
   const serviceLinks: FooterLink[] = f.serviceList.map((s) => ({ label: s.name, href: "#services" }));
   const seo: SeoContent = {
@@ -579,6 +646,7 @@ function buildScaffold(f: SiteFacts, plan: SiteContent["_meta"]["selectedPlan"])
       // copywriter the way an empty FAQ or pillar can.
       stats: resolvedStats,
       seasons: resolvedSeasons,
+      ...(story.length ? { story } : {}),
     },
     services: {
       eyebrow: "",
@@ -647,6 +715,7 @@ function buildScaffold(f: SiteFacts, plan: SiteContent["_meta"]["selectedPlan"])
       customerQuestions: allQuestions.length ? allQuestions : null,
       profiles: resolvedProfiles,
       topTowns: topTowns.length ? topTowns : null,
+      ...(typeof f.insured === "boolean" ? { insured: f.insured } : {}),
       townNotes: null, // operator-only (console), never from the form
     },
     images: {
@@ -655,6 +724,8 @@ function buildScaffold(f: SiteFacts, plan: SiteContent["_meta"]["selectedPlan"])
         slides: (f.images?.heroSlides ?? []).map((img) => ({ url: img.url, alt: img.alt })),
       },
       about: { feature: f.images?.aboutFeature?.url },
+      ...(ownerPhoto ? { owner: { portrait: ownerPhoto } } : {}),
+      ...(crewPhoto ? { crew: { photo: crewPhoto } } : {}),
       testimonials: {},
       // v1.42.0: the monogram is the nav's, the logo the footer's wordmark. Never one for the other.
       ...monogramOf(f.images?.monogram),
@@ -684,6 +755,21 @@ function buildScaffold(f: SiteFacts, plan: SiteContent["_meta"]["selectedPlan"])
         ? { scrapeExistingWebsite: true, scrapeWebsiteDomain: f.existingWebsiteUrl.trim() }
         : {}),
     },
+  };
+}
+
+/** An extra site's brand direction, each blank answer taken from the primary's. */
+function directionFor(own: BrandDirection, primary: BrandDirection): BrandDirection {
+  const text = (a: string, b: string) => ((a ?? "").trim() ? a : b);
+  const many = (a: string[], b: string[]) => (a?.length ? a : b);
+  return {
+    differentiators: text(own?.differentiators, primary.differentiators),
+    targetCustomer: text(own?.targetCustomer, primary.targetCustomer),
+    vibe: many(own?.vibe, primary.vibe),
+    tone: many(own?.tone, primary.tone),
+    adjectives: many(own?.adjectives, primary.adjectives),
+    references: text(own?.references, primary.references),
+    forbidden: text(own?.forbidden, primary.forbidden),
   };
 }
 
@@ -729,6 +815,8 @@ export function mapBrandIntakeToIntake(sub: BrandIntakeSubmission): Intake {
       profiles: sub.profiles,
       customerQuestions: sub.customerQuestions,
       topTowns: sub.topTowns,
+      insured: sub.insured,
+      ownerStory: sub.ownerStory,
     },
     sub.selectedPlan,
   );
@@ -741,7 +829,11 @@ export function mapBrandIntakeToIntake(sub: BrandIntakeSubmission): Intake {
   // `_meta`. Spread conditionally so an intake from a pre-activation-step draft stays
   // genuinely absent rather than becoming an explicit `undefined`, which `exactOptionalPropertyTypes`
   // and the console's zod round trip treat differently.
-  const receptionist = sub.receptionistMode ? { receptionistMode: sub.receptionistMode } : {};
+  const receptionist = {
+    ...(sub.receptionistMode ? { receptionistMode: sub.receptionistMode } : {}),
+    ...(sub.ringFirstPhone && sub.ringFirstPhone.trim() ? { ringFirstPhone: sub.ringFirstPhone.trim() } : {}),
+    ...(sub.webAddressManager ? { webAddressManager: sub.webAddressManager } : {}),
+  };
 
   if (sub.selectedPlan !== "enterprise" || extras.length === 0) {
     return {
@@ -768,9 +860,14 @@ export function mapBrandIntakeToIntake(sub: BrandIntakeSubmission): Intake {
           email: entry.email,
           phone: entry.phone,
           address: entry.address,
-          businessHours: entry.businessHours,
-          serviceList: entry.serviceList,
-          brandDirection: entry.brandDirection,
+          businessHours: (entry.businessHours ?? "").trim() ? entry.businessHours : sub.businessHours,
+          // v1.52.0: the form asks an extra site only for its name and contact details, so a blank
+          // list means "the same services". Towns and photos belong to the primary's own jobs.
+          serviceList: entry.serviceList?.length
+            ? entry.serviceList
+            : sub.serviceList.map(({ photos: _photos, areas: _areas, ...s }) => s),
+          brandDirection: directionFor(entry.brandDirection, sub.brandDirection),
+          industry: sub.industry,
           palette: entry.palette,
           // Additional sites inherit fact defaults not collected per-site.
           established: sub.established,
@@ -782,7 +879,13 @@ export function mapBrandIntakeToIntake(sub: BrandIntakeSubmission): Intake {
           certifications: sub.certifications,
           notableClients: sub.notableClients,
           hasLogo: sub.hasLogo,
-          images: { heroSlides: [] },
+          images: {
+            heroSlides: [],
+            ...(sub.images?.ownerPhoto ? { ownerPhoto: sub.images.ownerPhoto } : {}),
+            ...(sub.images?.crewPhoto ? { crewPhoto: sub.images.crewPhoto } : {}),
+          },
+          insured: sub.insured,
+          ownerStory: sub.ownerStory,
           existingWebsiteUrl: "",
           stats: sub.stats,
           reviewAggregate: sub.reviewAggregate,

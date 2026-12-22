@@ -21,33 +21,39 @@ export declare const zImageMeta: z.ZodObject<{
         alt: z.ZodString;
     }, "strip", z.ZodTypeAny, {
         url: string;
-        filename: string;
         alt: string;
+        filename: string;
     }, {
         url: string;
-        filename: string;
         alt: string;
+        filename: string;
     }>>;
+    service: z.ZodOptional<z.ZodString>;
+    year: z.ZodOptional<z.ZodString>;
 }, "strip", z.ZodTypeAny, {
     url: string;
-    filename: string;
     alt: string;
+    filename: string;
+    service?: string | undefined;
     town?: string | undefined;
     before?: {
         url: string;
-        filename: string;
         alt: string;
+        filename: string;
     } | undefined;
+    year?: string | undefined;
 }, {
     url: string;
-    filename: string;
     alt: string;
+    filename: string;
+    service?: string | undefined;
     town?: string | undefined;
     before?: {
         url: string;
-        filename: string;
         alt: string;
+        filename: string;
     } | undefined;
+    year?: string | undefined;
 }>;
 export declare const zAdditionalSiteEntry: z.ZodObject<{
     brandName: z.ZodString;
@@ -81,63 +87,73 @@ export declare const zAdditionalSiteEntry: z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
     }, "strip", z.ZodTypeAny, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[];
     }, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
     }>, "many">>;
     faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -182,63 +198,73 @@ export declare const zAdditionalSiteEntry: z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
     }, "strip", z.ZodTypeAny, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[];
     }, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
     }>, "many">>;
     faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -283,63 +309,73 @@ export declare const zAdditionalSiteEntry: z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
     }, "strip", z.ZodTypeAny, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[];
     }, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
     }>, "many">>;
     faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -390,63 +426,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
     }, "strip", z.ZodTypeAny, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[];
     }, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
     }>, "many">>;
     testimonials: z.ZodDefault<z.ZodArray<z.ZodObject<{}, "passthrough", z.ZodTypeAny, z.objectOutputType<{}, z.ZodTypeAny, "passthrough">, z.objectInputType<{}, z.ZodTypeAny, "passthrough">>, "many">>;
@@ -502,63 +548,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -603,63 +659,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -704,63 +770,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -810,63 +886,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
     }, "strip", z.ZodTypeAny, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[];
     }, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
     }>, "many">>;
     testimonials: z.ZodDefault<z.ZodArray<z.ZodObject<{}, "passthrough", z.ZodTypeAny, z.objectOutputType<{}, z.ZodTypeAny, "passthrough">, z.objectInputType<{}, z.ZodTypeAny, "passthrough">>, "many">>;
@@ -922,63 +1008,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -1023,63 +1119,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -1124,63 +1230,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -1230,63 +1346,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
     }, "strip", z.ZodTypeAny, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[];
     }, {
-        t: string;
         tag: string;
+        t: string;
         d: string;
         images?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
     }>, "many">>;
     testimonials: z.ZodDefault<z.ZodArray<z.ZodObject<{}, "passthrough", z.ZodTypeAny, z.objectOutputType<{}, z.ZodTypeAny, "passthrough">, z.objectInputType<{}, z.ZodTypeAny, "passthrough">>, "many">>;
@@ -1342,63 +1468,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -1443,63 +1579,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -1544,63 +1690,73 @@ export declare const zOnboardingSubmission: z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
         }, "strip", z.ZodTypeAny, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[];
         }, {
-            t: string;
             tag: string;
+            t: string;
             d: string;
             images?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
         }>, "many">>;
         faqs: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -1779,6 +1935,8 @@ export declare const zIntake: z.ZodEffects<z.ZodObject<{
         consented: boolean;
         consentedAt: string | null;
     }>>>;
+    ringFirstPhone: z.ZodOptional<z.ZodString>;
+    webAddressManager: z.ZodOptional<z.ZodEnum<["owner", "someone-else", "not-sure", "none"]>>;
 }, "strip", z.ZodTypeAny, {
     plan: "website" | "starter" | "growth" | "enterprise";
     sites: z.objectOutputType<{
@@ -1804,6 +1962,8 @@ export declare const zIntake: z.ZodEffects<z.ZodObject<{
         }, z.ZodTypeAny, "passthrough">>;
     }, z.ZodTypeAny, "passthrough">[];
     receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+    ringFirstPhone?: string | undefined;
+    webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
     siteCount?: number | undefined;
     smsAlerts?: {
         phone: string | null;
@@ -1835,6 +1995,8 @@ export declare const zIntake: z.ZodEffects<z.ZodObject<{
         }, z.ZodTypeAny, "passthrough">>;
     }, z.ZodTypeAny, "passthrough">[];
     receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+    ringFirstPhone?: string | undefined;
+    webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
     siteCount?: number | undefined;
     smsAlerts?: {
         phone: string | null;
@@ -1866,6 +2028,8 @@ export declare const zIntake: z.ZodEffects<z.ZodObject<{
         }, z.ZodTypeAny, "passthrough">>;
     }, z.ZodTypeAny, "passthrough">[];
     receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+    ringFirstPhone?: string | undefined;
+    webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
     siteCount?: number | undefined;
     smsAlerts?: {
         phone: string | null;
@@ -1897,6 +2061,8 @@ export declare const zIntake: z.ZodEffects<z.ZodObject<{
         }, z.ZodTypeAny, "passthrough">>;
     }, z.ZodTypeAny, "passthrough">[];
     receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+    ringFirstPhone?: string | undefined;
+    webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
     siteCount?: number | undefined;
     smsAlerts?: {
         phone: string | null;
@@ -1993,6 +2159,8 @@ export declare const zQueuedIntake: z.ZodObject<{
             consented: boolean;
             consentedAt: string | null;
         }>>>;
+        ringFirstPhone: z.ZodOptional<z.ZodString>;
+        webAddressManager: z.ZodOptional<z.ZodEnum<["owner", "someone-else", "not-sure", "none"]>>;
     }, "strip", z.ZodTypeAny, {
         plan: "website" | "starter" | "growth" | "enterprise";
         sites: z.objectOutputType<{
@@ -2018,6 +2186,8 @@ export declare const zQueuedIntake: z.ZodObject<{
             }, z.ZodTypeAny, "passthrough">>;
         }, z.ZodTypeAny, "passthrough">[];
         receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+        ringFirstPhone?: string | undefined;
+        webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
         siteCount?: number | undefined;
         smsAlerts?: {
             phone: string | null;
@@ -2049,6 +2219,8 @@ export declare const zQueuedIntake: z.ZodObject<{
             }, z.ZodTypeAny, "passthrough">>;
         }, z.ZodTypeAny, "passthrough">[];
         receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+        ringFirstPhone?: string | undefined;
+        webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
         siteCount?: number | undefined;
         smsAlerts?: {
             phone: string | null;
@@ -2080,6 +2252,8 @@ export declare const zQueuedIntake: z.ZodObject<{
             }, z.ZodTypeAny, "passthrough">>;
         }, z.ZodTypeAny, "passthrough">[];
         receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+        ringFirstPhone?: string | undefined;
+        webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
         siteCount?: number | undefined;
         smsAlerts?: {
             phone: string | null;
@@ -2111,6 +2285,8 @@ export declare const zQueuedIntake: z.ZodObject<{
             }, z.ZodTypeAny, "passthrough">>;
         }, z.ZodTypeAny, "passthrough">[];
         receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+        ringFirstPhone?: string | undefined;
+        webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
         siteCount?: number | undefined;
         smsAlerts?: {
             phone: string | null;
@@ -2151,6 +2327,8 @@ export declare const zQueuedIntake: z.ZodObject<{
             }, z.ZodTypeAny, "passthrough">>;
         }, z.ZodTypeAny, "passthrough">[];
         receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+        ringFirstPhone?: string | undefined;
+        webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
         siteCount?: number | undefined;
         smsAlerts?: {
             phone: string | null;
@@ -2191,6 +2369,8 @@ export declare const zQueuedIntake: z.ZodObject<{
             }, z.ZodTypeAny, "passthrough">>;
         }, z.ZodTypeAny, "passthrough">[];
         receptionistMode?: "forwarded" | "published" | "declined" | undefined;
+        ringFirstPhone?: string | undefined;
+        webAddressManager?: "none" | "owner" | "someone-else" | "not-sure" | undefined;
         siteCount?: number | undefined;
         smsAlerts?: {
             phone: string | null;
@@ -2330,33 +2510,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             q: z.ZodString;
@@ -2381,14 +2567,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         priceFactors?: string[] | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
         questions?: {
             a: string;
@@ -2403,18 +2591,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         areas?: string[] | undefined;
         duration?: string | undefined;
         priceFactors?: string[] | undefined;
-        tag?: string | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
+        tag?: string | undefined;
         questions?: {
             q: string;
             a?: string | undefined;
@@ -2525,33 +2715,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -2564,33 +2760,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -2603,33 +2805,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -2642,33 +2850,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -2682,33 +2986,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -2721,33 +3031,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -2760,33 +3076,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -2799,33 +3121,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -2839,33 +3257,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -2878,33 +3302,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -2917,33 +3347,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -2956,33 +3392,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">>;
     existingWebsiteUrl: z.ZodDefault<z.ZodString>;
@@ -3054,6 +3586,10 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         a?: string | undefined;
     }>, "many">>;
     topTowns: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    insured: z.ZodOptional<z.ZodBoolean>;
+    ownerStory: z.ZodOptional<z.ZodString>;
+    ringFirstPhone: z.ZodOptional<z.ZodString>;
+    webAddressManager: z.ZodOptional<z.ZodEnum<["owner", "someone-else", "not-sure", "none"]>>;
     additionalSites: z.ZodOptional<z.ZodArray<z.ZodObject<{
         brandName: z.ZodString;
         brandShort: z.ZodDefault<z.ZodString>;
@@ -3081,33 +3617,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -3132,14 +3674,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -3154,18 +3698,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -3290,33 +3836,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -3341,14 +3893,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -3363,18 +3917,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -3499,33 +4055,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -3550,14 +4112,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -3572,18 +4136,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -3721,33 +4287,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             q: z.ZodString;
@@ -3772,14 +4344,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         priceFactors?: string[] | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
         questions?: {
             a: string;
@@ -3794,18 +4368,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         areas?: string[] | undefined;
         duration?: string | undefined;
         priceFactors?: string[] | undefined;
-        tag?: string | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
+        tag?: string | undefined;
         questions?: {
             q: string;
             a?: string | undefined;
@@ -3916,33 +4492,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -3955,33 +4537,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -3994,33 +4582,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -4033,33 +4627,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -4073,33 +4763,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -4112,33 +4808,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -4151,33 +4853,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -4190,33 +4898,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -4230,33 +5034,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -4269,33 +5079,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -4308,33 +5124,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -4347,33 +5169,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">>;
     existingWebsiteUrl: z.ZodDefault<z.ZodString>;
@@ -4445,6 +5363,10 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         a?: string | undefined;
     }>, "many">>;
     topTowns: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    insured: z.ZodOptional<z.ZodBoolean>;
+    ownerStory: z.ZodOptional<z.ZodString>;
+    ringFirstPhone: z.ZodOptional<z.ZodString>;
+    webAddressManager: z.ZodOptional<z.ZodEnum<["owner", "someone-else", "not-sure", "none"]>>;
     additionalSites: z.ZodOptional<z.ZodArray<z.ZodObject<{
         brandName: z.ZodString;
         brandShort: z.ZodDefault<z.ZodString>;
@@ -4472,33 +5394,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -4523,14 +5451,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -4545,18 +5475,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -4681,33 +5613,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -4732,14 +5670,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -4754,18 +5694,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -4890,33 +5832,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -4941,14 +5889,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -4963,18 +5913,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -5112,33 +6064,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             q: z.ZodString;
@@ -5163,14 +6121,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         priceFactors?: string[] | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
         questions?: {
             a: string;
@@ -5185,18 +6145,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         areas?: string[] | undefined;
         duration?: string | undefined;
         priceFactors?: string[] | undefined;
-        tag?: string | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
+        tag?: string | undefined;
         questions?: {
             q: string;
             a?: string | undefined;
@@ -5307,33 +6269,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -5346,33 +6314,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -5385,33 +6359,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -5424,33 +6404,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -5464,33 +6540,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -5503,33 +6585,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -5542,33 +6630,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -5581,33 +6675,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -5621,33 +6811,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -5660,33 +6856,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -5699,33 +6901,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -5738,33 +6946,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">>;
     existingWebsiteUrl: z.ZodDefault<z.ZodString>;
@@ -5836,6 +7140,10 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         a?: string | undefined;
     }>, "many">>;
     topTowns: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    insured: z.ZodOptional<z.ZodBoolean>;
+    ownerStory: z.ZodOptional<z.ZodString>;
+    ringFirstPhone: z.ZodOptional<z.ZodString>;
+    webAddressManager: z.ZodOptional<z.ZodEnum<["owner", "someone-else", "not-sure", "none"]>>;
     additionalSites: z.ZodOptional<z.ZodArray<z.ZodObject<{
         brandName: z.ZodString;
         brandShort: z.ZodDefault<z.ZodString>;
@@ -5863,33 +7171,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -5914,14 +7228,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -5936,18 +7252,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -6072,33 +7390,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -6123,14 +7447,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -6145,18 +7471,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -6281,33 +7609,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -6332,14 +7666,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -6354,18 +7690,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -6503,33 +7841,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             q: z.ZodString;
@@ -6554,14 +7898,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         priceFactors?: string[] | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
         questions?: {
             a: string;
@@ -6576,18 +7922,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         areas?: string[] | undefined;
         duration?: string | undefined;
         priceFactors?: string[] | undefined;
-        tag?: string | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
+        tag?: string | undefined;
         questions?: {
             q: string;
             a?: string | undefined;
@@ -6698,33 +8046,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -6737,33 +8091,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -6776,33 +8136,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -6815,33 +8181,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -6855,33 +8317,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -6894,33 +8362,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -6933,33 +8407,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -6972,33 +8452,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -7012,33 +8588,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -7051,33 +8633,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -7090,33 +8678,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -7129,33 +8723,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">>;
     existingWebsiteUrl: z.ZodDefault<z.ZodString>;
@@ -7227,6 +8917,10 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         a?: string | undefined;
     }>, "many">>;
     topTowns: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    insured: z.ZodOptional<z.ZodBoolean>;
+    ownerStory: z.ZodOptional<z.ZodString>;
+    ringFirstPhone: z.ZodOptional<z.ZodString>;
+    webAddressManager: z.ZodOptional<z.ZodEnum<["owner", "someone-else", "not-sure", "none"]>>;
     additionalSites: z.ZodOptional<z.ZodArray<z.ZodObject<{
         brandName: z.ZodString;
         brandShort: z.ZodDefault<z.ZodString>;
@@ -7254,33 +8948,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -7305,14 +9005,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -7327,18 +9029,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -7463,33 +9167,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -7514,14 +9224,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -7536,18 +9248,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -7672,33 +9386,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -7723,14 +9443,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -7745,18 +9467,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -7894,33 +9618,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             q: z.ZodString;
@@ -7945,14 +9675,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         priceFactors?: string[] | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
         questions?: {
             a: string;
@@ -7967,18 +9699,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         areas?: string[] | undefined;
         duration?: string | undefined;
         priceFactors?: string[] | undefined;
-        tag?: string | undefined;
         photos?: {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }[] | undefined;
+        tag?: string | undefined;
         questions?: {
             q: string;
             a?: string | undefined;
@@ -8089,33 +9823,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -8128,33 +9868,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -8167,33 +9913,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -8206,33 +9958,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -8246,33 +10094,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -8285,33 +10139,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -8324,33 +10184,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -8363,33 +10229,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
         logo: z.ZodOptional<z.ZodObject<{
@@ -8403,33 +10365,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         monogram: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -8442,33 +10410,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>>;
         heroSlides: z.ZodDefault<z.ZodArray<z.ZodObject<{
             url: z.ZodString;
@@ -8481,33 +10455,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }>, "many">>;
         aboutFeature: z.ZodOptional<z.ZodObject<{
             url: z.ZodString;
@@ -8520,33 +10500,129 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                 alt: z.ZodString;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
         }, {
             url: string;
-            filename: string;
             alt: string;
+            filename: string;
+            service?: string | undefined;
             town?: string | undefined;
             before?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
             } | undefined;
+            year?: string | undefined;
+        }>>;
+        ownerPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }>>;
+        crewPhoto: z.ZodOptional<z.ZodObject<{
+            url: z.ZodString;
+            filename: z.ZodString;
+            alt: z.ZodString;
+            town: z.ZodOptional<z.ZodString>;
+            before: z.ZodOptional<z.ZodObject<{
+                url: z.ZodString;
+                filename: z.ZodString;
+                alt: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                url: string;
+                alt: string;
+                filename: string;
+            }, {
+                url: string;
+                alt: string;
+                filename: string;
+            }>>;
+            service: z.ZodOptional<z.ZodString>;
+            year: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
+        }, {
+            url: string;
+            alt: string;
+            filename: string;
+            service?: string | undefined;
+            town?: string | undefined;
+            before?: {
+                url: string;
+                alt: string;
+                filename: string;
+            } | undefined;
+            year?: string | undefined;
         }>>;
     }, z.ZodTypeAny, "passthrough">>;
     existingWebsiteUrl: z.ZodDefault<z.ZodString>;
@@ -8618,6 +10694,10 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
         a?: string | undefined;
     }>, "many">>;
     topTowns: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    insured: z.ZodOptional<z.ZodBoolean>;
+    ownerStory: z.ZodOptional<z.ZodString>;
+    ringFirstPhone: z.ZodOptional<z.ZodString>;
+    webAddressManager: z.ZodOptional<z.ZodEnum<["owner", "someone-else", "not-sure", "none"]>>;
     additionalSites: z.ZodOptional<z.ZodArray<z.ZodObject<{
         brandName: z.ZodString;
         brandShort: z.ZodDefault<z.ZodString>;
@@ -8645,33 +10725,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -8696,14 +10782,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -8718,18 +10806,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -8854,33 +10944,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -8905,14 +11001,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -8927,18 +11025,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;
@@ -9063,33 +11163,39 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
                     alt: z.ZodString;
                 }, "strip", z.ZodTypeAny, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }, {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 }>>;
+                service: z.ZodOptional<z.ZodString>;
+                year: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }, {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }>, "many">>;
             questions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 q: z.ZodString;
@@ -9114,14 +11220,16 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             priceFactors?: string[] | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
             questions?: {
                 a: string;
@@ -9136,18 +11244,20 @@ export declare const zBrandIntakeSubmission: z.ZodEffects<z.ZodObject<{
             areas?: string[] | undefined;
             duration?: string | undefined;
             priceFactors?: string[] | undefined;
-            tag?: string | undefined;
             photos?: {
                 url: string;
-                filename: string;
                 alt: string;
+                filename: string;
+                service?: string | undefined;
                 town?: string | undefined;
                 before?: {
                     url: string;
-                    filename: string;
                     alt: string;
+                    filename: string;
                 } | undefined;
+                year?: string | undefined;
             }[] | undefined;
+            tag?: string | undefined;
             questions?: {
                 q: string;
                 a?: string | undefined;

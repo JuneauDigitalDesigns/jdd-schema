@@ -299,6 +299,10 @@ export const INDUSTRY_MENUS = [
             "Financing on new systems",
         ],
         customers: ["Homeowners with aging systems", "Landlords and property managers"],
+        seasonalPrograms: [
+            { key: "spring", label: "Spring", body: "AC tune-ups" },
+            { key: "fall", label: "Fall", body: "heating tune-ups" },
+        ],
         templateSlots: {
             stats: [
                 { key: "emergencyAvailability", prompt: "What's your emergency availability?", example: "24/7" },
