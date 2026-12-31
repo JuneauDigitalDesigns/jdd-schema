@@ -147,3 +147,7 @@ export * from "./trial.js";
 //           already had; `ringFirstPhone` and `webAddressManager` on the envelope only, never on a
 //           site; `seasonalPrograms` a client can tap; and an Enterprise extra site takes whatever it
 //           left blank from the primary, its services included.
+// v1.53.0 — the whole portal on every plan (Xander, 2026-12-30). `crm` (Jobs, Customers) and
+//           `calendar` no longer depend on the plan, web-only and the legacy `starter` + `declined`
+//           shape included; both still wait for the site to be live. `messaging` is unchanged:
+//           Growth and Enterprise, and `connecting` until the A2P campaign verifies.

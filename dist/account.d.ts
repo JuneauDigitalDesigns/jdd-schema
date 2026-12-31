@@ -1046,11 +1046,11 @@ export type PortalFeature = "calls" | "traffic" | "performance"
 /** The Inbox — raw inbound (calls + web-form leads). Every tier, including web-only. */
  | "leads"
 /**
- * The Customers board: customers, notes, jobs, job values, tags, follow-up reminders.
- * Every plan with a receptionist (Pro, Growth, Enterprise; v1.47.0). Never web-only.
+ * Jobs and Customers: customers, notes, jobs, job values, tags, equipment, follow-up reminders.
+ * Every plan, web-only included (v1.53.0).
  */
  | "crm"
-/** Bookings and appointments (v1.47.0). Growth and Enterprise only. */
+/** Bookings and appointments. Every plan, web-only included (v1.53.0). */
  | "calendar"
 /**
  * Customer-facing SMS and review requests. Growth and Enterprise only, and only once the
