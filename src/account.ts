@@ -773,11 +773,11 @@ export type PortalFeature =
   /** The Inbox — raw inbound (calls + web-form leads). Every tier, including web-only. */
   | "leads"
   /**
-   * The Customers board: customers, notes, jobs, job values, tags, follow-up reminders.
-   * Every plan with a receptionist (Pro, Growth, Enterprise; v1.47.0). Never web-only.
+   * Jobs and Customers: customers, notes, jobs, job values, tags, equipment, follow-up reminders.
+   * Every plan, web-only included (v1.53.0).
    */
   | "crm"
-  /** Bookings and appointments (v1.47.0). Growth and Enterprise only. */
+  /** Bookings and appointments. Every plan, web-only included (v1.53.0). */
   | "calendar"
   /**
    * Customer-facing SMS and review requests. Growth and Enterprise only, and only once the
@@ -832,19 +832,7 @@ function hasCallHistory(site: PortalSite): boolean {
   return typeof base === "string" && base.trim() !== "";
 }
 
-/**
- * The Customers board: every plan with a receptionist. Asked through `isWebOnly`, not the plan
- * alone, because the legacy web-only shape (`starter` + `declined`) is a website client and must
- * not get the board just because its id is `starter`.
- */
-function hasCustomersEntitlement(site: PortalSite): boolean {
-  return (
-    (site.plan === "starter" || site.plan === "growth" || site.plan === "enterprise") &&
-    !isWebOnly(site)
-  );
-}
-
-/** The calendar and customer messaging: Growth and Enterprise only, as an explicit list. */
+/** Customer messaging: Growth and Enterprise only, as an explicit list. */
 function hasGrowthEntitlement(site: PortalSite): boolean {
   return site.plan === "growth" || site.plan === "enterprise";
 }
@@ -867,15 +855,12 @@ export function siteFeature(site: PortalSite, feature: PortalFeature): FeatureAv
   // Starter: neither has call data, and never will.
   if (feature === "calls" && isWebOnly(site)) return { state: "not-on-plan" };
 
-  // The tier split (v1.47.0) has two steps. The Customers board comes with the receptionist,
-  // so Pro has it and web-only does not. The calendar and customer messaging are
-  // Growth and Enterprise only. The board is deliberately NOT gated on `airtableBaseId`: it
-  // holds web-form leads too, so a live site whose call base isn't wired yet would otherwise
-  // hide a board the client can already use.
-  if (feature === "crm" && !hasCustomersEntitlement(site)) return { state: "not-on-plan" };
-  if ((feature === "calendar" || feature === "messaging") && !hasGrowthEntitlement(site)) {
-    return { state: "not-on-plan" };
-  }
+  // The portal itself is never sold by plan (v1.53.0): Jobs, Customers and the calendar come with
+  // every plan. What Growth adds is contacting the client's customers for them, so `messaging` is
+  // the one gate left. The board is deliberately NOT gated on `airtableBaseId`: it holds web-form
+  // leads too, so a live site whose call base isn't wired yet would otherwise hide a board the
+  // client can already use.
+  if (feature === "messaging" && !hasGrowthEntitlement(site)) return { state: "not-on-plan" };
 
   // 2. Build status. Nothing is connectable before the site is provisioned.
   if (site.status !== "live") return { state: "pending-build" };
