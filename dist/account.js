@@ -391,6 +391,12 @@ function hasGrowthEntitlement(site) {
     return site.plan === "growth" || site.plan === "enterprise";
 }
 /**
+ * The parts of the portal that are the client's own tools rather than something the site feeds:
+ * the Inbox, Jobs, Customers and the calendar. They open the moment the onboarding form is sent,
+ * with no wait for the build (Xander, 2026-12-31).
+ */
+const OPEN_WHILE_BUILDING = ["leads", "crm", "calendar"];
+/**
  * Resolve one feature for one site.
  *
  * The order is load-bearing and deliberately **entitlement → build status → connection →
@@ -414,7 +420,11 @@ export function siteFeature(site, feature) {
     // client can already use.
     if (feature === "messaging" && !hasGrowthEntitlement(site))
         return { state: "not-on-plan" };
-    // 2. Build status. Nothing is connectable before the site is provisioned.
+    // 2. Build status. Nothing is connectable before the site is provisioned, but the client's own
+    // tools connect to nothing. Never before the form is sent: sending it renames the site, and
+    // anything saved under the placeholder slug would be lost.
+    if (site.status === "building" && OPEN_WHILE_BUILDING.includes(feature))
+        return { state: "ready" };
     if (site.status !== "live")
         return { state: "pending-build" };
     // 3. Customer-facing SMS additionally waits on the client's own A2P campaign — 13–20 business

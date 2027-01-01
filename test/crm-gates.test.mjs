@@ -55,13 +55,21 @@ test("crm on starter is ready for every receptionist mode", () => {
   }
 });
 
-test("crm and calendar wait for the site to be live, on every plan", () => {
+test("the Inbox, Jobs, Customers and calendar open once the form is sent, on every plan", () => {
+  // Xander, 2026-12-31: "It should not be gated by the website needing to be built." A site being
+  // built has none of the ids a live one has, so this is a bare record.
   for (const plan of ["website", "starter", "growth", "enterprise"]) {
-    for (const status of ["pending-onboarding", "building"]) {
-      for (const feature of ["crm", "calendar"]) {
-        assert.equal(stateOf(site({ plan, status }), feature), "pending-build", `${plan} ${status} ${feature}`);
-      }
+    for (const feature of ["leads", "crm", "calendar"]) {
+      assert.equal(stateOf({ slug: "new", plan, status: "building", addedAt: NOW }, feature), "ready", `${plan} ${feature}`);
+      // Not before: the form renames the site, and records are kept under its slug.
+      assert.equal(stateOf({ slug: "pending-1", plan, status: "pending-onboarding", addedAt: NOW }, feature), "pending-build", `${plan} ${feature}`);
     }
+  }
+});
+
+test("what the site or the receptionist feeds still waits for the build", () => {
+  for (const feature of ["calls", "traffic", "performance", "messaging"]) {
+    assert.equal(stateOf(site({ plan: "growth", status: "building" }), feature), "pending-build", feature);
   }
 });
 
@@ -99,7 +107,7 @@ test("leads needs no stored id — a bare live site is enough", () => {
   assert.equal(stateOf(bare, "leads"), "ready");
 });
 
-test("leads still waits for the site to be live", () => {
+test("leads still waits for the onboarding form", () => {
   assert.equal(stateOf(site({ status: "pending-onboarding" }), "leads"), "pending-build");
 });
 

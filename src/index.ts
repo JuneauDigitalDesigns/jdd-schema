@@ -151,3 +151,7 @@ export * from "./trial.js";
 //           `calendar` no longer depend on the plan, web-only and the legacy `starter` + `declined`
 //           shape included; both still wait for the site to be live. `messaging` is unchanged:
 //           Growth and Enterprise, and `connecting` until the A2P campaign verifies.
+// v1.54.0 — the client's own tools open the moment the onboarding form is sent (Xander, 2026-12-31).
+//           `leads`, `crm` and `calendar` are ready on a `building` site, on every plan; they still wait
+//           on `pending-onboarding`, because sending the form renames the site. What the site or the
+//           receptionist feeds (`calls`, `traffic`, `performance`, `messaging`) waits as before.
